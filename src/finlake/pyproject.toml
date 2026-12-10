@@ -1,0 +1,2 @@
+[tool.uv.build-backend]
+module-name = "finlake"
