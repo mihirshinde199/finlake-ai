@@ -2,7 +2,9 @@ import hashlib
 import json
 import shutil
 from pathlib import Path
+
 import pymupdf
+
 from finlake.ingestion.models import BronzeDocumentRecord
 
 # Pages with fewer than this many selectable characters are likely scanned images

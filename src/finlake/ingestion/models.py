@@ -1,5 +1,6 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Literal
+
 from pydantic import BaseModel, Field
 
 
@@ -25,5 +26,5 @@ class BronzeDocumentRecord(BaseModel):
 
     # 4. Audit Trail (Always stamped by Python, never by the LLM)
     source_name: str = Field(default="local")
-    ingested_at_utc: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    ingested_at_utc: datetime = Field(default_factory=lambda: datetime.now(UTC))
     status: Literal["ingested", "duplicate_skipped"] = "ingested"

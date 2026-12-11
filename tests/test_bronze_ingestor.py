@@ -1,7 +1,9 @@
 import shutil
 from pathlib import Path
+
 import pymupdf
 import pytest
+
 from finlake.ingestion.bronze_ingestor import BronzeIngestor
 
 
