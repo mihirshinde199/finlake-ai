@@ -70,7 +70,7 @@ class DeltaLakeStore:
         updated_dt = DeltaTable(str(self.silver_path))
         return {
             "version": updated_dt.version(),
-            "total_rows": updated_dt.to_pyarrow_table().num_rows,
+            "total_rows": updated_dt.to_pyarrow_table(engine="datafusion").num_rows,
         }
 
     def build_gold_tables(self) -> dict[str, int]:
