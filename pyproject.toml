@@ -8,11 +8,16 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "deltalake>=1.7.0",
+    "duckdb>=2.0.1",
+    "fastmcp>=4.2.9",
     "google-genai>=3.8.0",
+    "pyarrow>=26.0.1",
     "pydantic>=2.14.4",
     "pydantic-settings>=2.16.4",
     "pymupdf>=2.2",
     "python-dotenv>=1.2.4",
+    "sqlglot>=30.40.0",
 ]
 
 [project.scripts]
