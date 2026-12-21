@@ -22,8 +22,11 @@
 ### 2. Defense-in-Depth SQL Firewall (Live Attack Interception)
 ![FinLake AI SQL Firewall](docs/screenshots/sql-firewall.png)
 
-### 3. Live MCP Integration (Claude Desktop & VS Code Copilot)
-![FinLake AI Live MCP Client](docs/screenshots/mcp-live-demo.png)
+### 3. Live Dual-Client MCP Verification (Claude Desktop & VS Code Copilot)
+
+| Claude Desktop (Gold SQL Analytics) | VS Code Copilot (Cited Hybrid RAG) |
+| :---: | :---: |
+| ![Claude Desktop MCP](docs/screenshots/mcp-claude-demo.png) | ![VS Code Copilot MCP](docs/screenshots/mcp-vscode-demo.png) |
 
 ---
 
