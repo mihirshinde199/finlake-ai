@@ -183,3 +183,4 @@ cython_debug/
 # Local secrets and datasets
 .env
 data/
+.vscode/

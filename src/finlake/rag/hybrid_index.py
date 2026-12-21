@@ -40,7 +40,7 @@ class SearchHit(BaseModel):
     snippet: str
     rrf_score: float
     keyword_rank: int | None
-    semantic_rank: int
+    semantic_rank: int | None = None
 
 
 def tokenize(text: str) -> list[str]:
@@ -269,16 +269,43 @@ class HybridDocumentIndex:
         hits: list[SearchHit] = []
         for idx, score in combined[:top_k]:
             chunk = self.chunks[idx]
-            snippet = chunk.text[:280] + ("..." if len(chunk.text) > 280 else "")
             hits.append(
                 SearchHit(
                     chunk_id=chunk.chunk_id,
                     original_filename=chunk.original_filename,
                     page_number=chunk.page_number,
-                    snippet=snippet,
+                    snippet=chunk.text,
                     rrf_score=round(score, 5),
                     keyword_rank=keyword_ranks.get(idx),
                     semantic_rank=semantic_ranks[idx],
+                )
+            )
+        return hits
+
+    def search_keyword_only(self, query: str, top_k: int = 5) -> list[SearchHit]:
+        """Run offline BM25 keyword search (zero API cost, safe for public demos)."""
+        if not self.chunks:
+            self.load()
+
+        bm25_scores = compute_bm25_scores(query, [c.text for c in self.chunks])
+        ranked = sorted(
+            [i for i, score in enumerate(bm25_scores) if score > 0.0],
+            key=lambda i: bm25_scores[i],
+            reverse=True,
+        )
+
+        hits: list[SearchHit] = []
+        for rank, idx in enumerate(ranked[:top_k], start=1):
+            chunk = self.chunks[idx]
+            hits.append(
+                SearchHit(
+                    chunk_id=chunk.chunk_id,
+                    original_filename=chunk.original_filename,
+                    page_number=chunk.page_number,
+                    snippet=chunk.text,
+                    rrf_score=round(bm25_scores[idx], 5),
+                    keyword_rank=rank,
+                    semantic_rank=None,
                 )
             )
         return hits
